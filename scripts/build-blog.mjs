@@ -186,6 +186,7 @@ function page({ title, desc, url, image, type = "website", date, nav, body }) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="${esc(BLOG_TITLE)}" href="/blog/rss.xml">
   <link rel="stylesheet" href="/blog.css">
+  <script id="counterscale-script" data-site-id="michaelbarnes" src="https://stats.michaelbarnes.xyz/tracker.js" defer></script>
 </head>
 <body>
   <div class="bp-win">
