@@ -11,7 +11,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="blog.css">
   <link rel="alternate" type="application/rss+xml" title="Michael's Blog" href="/blog/rss.xml">
-  <script id="counterscale-script" data-site-id="michaelbarnes" src="https://stats.michaelbarnes.xyz/tracker.js" defer></script>
+  <!-- Counterscale tracker: served by our own Worker; no SRI hash because tracker.js changes on every Counterscale upgrade -->
+  <script id="counterscale-script" data-site-id="michaelbarnes" src="https://stats.michaelbarnes.xyz/tracker.js" defer></script> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -->
 </head>
 <body>
   <!-- Boot screen: plays once per visit, any key or tap skips it -->
