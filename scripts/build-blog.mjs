@@ -267,6 +267,22 @@ ${items}
 `;
 }
 
+/* ---------- Sitemap ---------- */
+// For search engines (robots.txt points here). The desktop (/) and the blog pages;
+// each post's date is its <lastmod>. Slugs are already a-z0-9 and dashes, so no escaping needed.
+function sitemap(posts) {
+  const urls = [
+    `  <url><loc>${SITE}/</loc></url>`,
+    `  <url><loc>${SITE}/blog/</loc>${posts[0] ? `<lastmod>${posts[0].date}</lastmod>` : ""}</url>`,
+    ...posts.map((p) => `  <url><loc>${SITE}/blog/${p.slug}/</loc><lastmod>${p.date}</lastmod></url>`),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>
+`;
+}
+
 /* ---------- Build ---------- */
 const files = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => f.toLowerCase().endsWith(".md")) : [];
 const posts = files.map(readPost).filter((p) => withDrafts || !p.draft)
@@ -282,6 +298,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.html"), indexPage(posts));
 fs.writeFileSync(path.join(OUT, "rss.xml"), rss(posts));
+// Sitemap lives at the site root (not in blog/), so it can list / as well
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(posts));
 // For the desktop Blog folder (app.js)
 fs.writeFileSync(path.join(OUT, "posts.json"), JSON.stringify(posts.map((p) => ({
   slug: p.slug, title: p.title, date: p.date, dateText: niceDate(p.date), summary: p.summary, html: p.html,
